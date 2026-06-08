@@ -1,0 +1,34 @@
+- name: Install node
+  ansible.builtin.dnf:
+    name: nodejs
+    state: present
+
+- name: Copy project folder
+  ansible.builtin.copy:
+    src: "./apps/{{ deployment }}/"
+    dest: "{{ app_dir }}"
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: "0755"
+
+- name: Install dependencies
+  ansible.builtin.command:
+    cmd: npm install
+    chdir: /opt/app
+
+- name: Copy systemd service file
+  ansible.builtin.template:
+    src: templates/app.service.j2
+    dest: /etc/systemd/system/app.service
+  register: service_config
+
+- name: Reload systemd daemon if service file changed
+  ansible.builtin.systemd:
+    daemon_reload: true
+  when: service_config.changed
+
+- name: Ensure the nodejs service is running and enabled
+  ansible.builtin.systemd:
+    name: app
+    state: started
+    enabled: true

@@ -1,0 +1,13 @@
+[Unit]
+Description=Blue-Green Deployment Node.js Application
+
+[Service]
+Type=simple
+WorkingDirectory={{ app_dir }}
+ExecStart=/usr/bin/npm start
+Restart=always
+User={{ app_user }}
+Group={{ app_group }}
+
+[Install]
+WantedBy=multi-user.target

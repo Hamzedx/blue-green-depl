@@ -1,0 +1,24 @@
+- name: Blue deployment
+  hosts: blue
+  vars:
+    app_dir: /opt/app
+    app_user: "{{ ansible_user }}"
+    app_group: "{{ ansible_user }}"
+    deployment: "blue"
+  become: true
+  tasks:
+    - name: Tasks
+      ansible.builtin.import_tasks: tasks/main.yml
+
+
+- name: Green deployment
+  hosts: green
+  vars:
+    app_dir: /opt/app
+    app_user: "{{ ansible_user }}"
+    app_group: "{{ ansible_user }}"
+    deployment: "green"
+  become: true
+  tasks:
+    - name: Tasks
+      ansible.builtin.import_tasks: tasks/main.yml
